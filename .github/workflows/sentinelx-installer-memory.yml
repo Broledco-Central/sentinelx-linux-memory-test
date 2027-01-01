@@ -87,5 +87,5 @@ jobs:
           fi
           sudo git -C /opt/sentinelx-cloud-core rev-parse HEAD
           sudo /opt/sentinelx-cloud-core/.venv/bin/python -c 'import importlib.metadata as m;print("installed_agent_version="+m.version("sentinelx-cloud-core"))'
-          sudo systemctl is-active sentinelx-cloud-core.service || { echo "Service not active against mock hub"; exit 1; }
+          sudo systemctl is-active sentinelx-cloud-core.service || { echo "Service not active against mock hub"; exit 1; }; sleep 5; agent_group="$(systemctl show sentinelx-cloud-core.service -p ControlGroup --value)"; if [ -r "/sys/fs/cgroup$agent_group/memory.peak" ]; then printf "agent_observed_peak_bytes="; cat "/sys/fs/cgroup$agent_group/memory.peak"; fi
           echo "Installer and service startup passed against simulated enrollment; actual account enrollment was NOT tested."
