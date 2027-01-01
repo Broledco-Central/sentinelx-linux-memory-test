@@ -82,7 +82,7 @@ jobs:
           if [ "$result" != success ] || [ "$exitcode" != 0 ]; then
             echo "Installer failed, timed out, or exceeded the limit"; exit 1
           fi
-          if ! test -x /opt/sentinelx-cloud-core/.venv/bin/sentinelx-cloud-core; then
+          if ! sudo test -x /opt/sentinelx-cloud-core/.venv/bin/sentinelx-cloud-core; then
             echo "Agent binary missing"; exit 1
           fi
           sudo git -C /opt/sentinelx-cloud-core rev-parse HEAD
