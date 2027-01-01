@@ -59,7 +59,7 @@ jobs:
           test "$actual" = "$expected" || { echo "Installer changed; stop and review"; exit 1; }
           sudo systemd-run --unit=sx-install-bench --no-block \
             --property=Type=oneshot --property=RemainAfterExit=yes \
-            --property=MemoryMax=256M --property=MemorySwapMax=0 --property=CPUQuota=50% \
+            --property=MemoryMax=192M --property=MemorySwapMax=0 --property=CPUQuota=50% \
             --setenv=SENTINELX_HUB_URL=http://127.0.0.1:18765 \
             --setenv=SENTINELX_ENROLL_CODE=TEST-ONLY-0000 \
             --setenv=SENTINELX_SKIP_SUDO=1 --setenv=TERM=dumb \
